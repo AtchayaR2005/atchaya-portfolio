@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atchaya Rengaraj – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #1a1a2e;
+    --paper:      #f7f5f0;
+    --accent:     #c84b31;
+    --muted:      #8a8a99;
+    --border:     #e0ddd5;
+    --japanese:   #2e4057;
+    --tag-bg:     #eceaf4;
+    --tag-text:   #3b3560;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5vw;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8vw 6vw 8vw 10vw;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic; color: var(--accent);
+    display: block;
+  }
+  .hero-tagline {
+    font-size: 1.05rem; font-weight: 300; color: var(--muted);
+    margin: 1.4rem 0 2.2rem;
+    max-width: 380px;
+    line-height: 1.7;
+  }
+  .jp-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--japanese); color: #fff;
+    padding: 0.4rem 0.9rem; border-radius: 4px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem; font-weight: 300;
+    margin-bottom: 1.8rem;
+    width: fit-content;
+  }
+  .jp-badge span { font-size: 0.7rem; opacity: 0.75; font-family: 'DM Sans', sans-serif; }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 3px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 0.75rem 1.8rem; border-radius: 3px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  .hero-right {
+    background: linear-gradient(145deg, #f9f0f3 0%, #eef2fb 50%, #f0edf8 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 4rem 3rem;
+    position: relative; overflow: hidden;
+    border-left: 1px solid var(--border);
+  }
+  .hero-right::before {
+    content: ''; position: absolute;
+    width: 420px; height: 420px; border-radius: 50%;
+    border: 1px solid rgba(200,75,49,0.1);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-right::after {
+    content: ''; position: absolute;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 1px solid rgba(46,64,87,0.12);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-kanji {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: clamp(6rem, 12vw, 10rem);
+    color: rgba(200,75,49,0.06);
+    position: absolute;
+    user-select: none;
+    line-height: 1;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; position: relative; z-index: 2;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(200,75,49,0.12);
+    border-radius: 8px; padding: 1.4rem 1.6rem;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 12px rgba(46,64,87,0.06);
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--ink); display: block; line-height: 1;
+  }
+  .stat-num em { color: var(--accent); font-style: normal; }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 0.4rem; display: block;
+  }
+
+  /* ── SECTION SHELL ── */
+  section { padding: 7rem 10vw; }
+  section:nth-child(even) { background: #fff; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15; margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; align-items: start;
+  }
+  .about-body { font-size: 1.05rem; font-weight: 300; color: #444; line-height: 1.85; }
+  .about-body p { margin-bottom: 1.2rem; }
+  .skills-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .skill-row label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between;
+  }
+  .skill-bar { height: 3px; background: var(--border); border-radius: 99px; margin-top: 0.4rem; }
+  .skill-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 1s ease; }
+  .contact-chips { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 2rem; }
+  .chip {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+  }
+  .chip svg { color: var(--accent); flex-shrink: 0; }
+  .chip:hover { color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .project-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 2rem 2.2rem; position: relative; overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    background: #fff;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(200,75,49,0.08);
+  }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--tag-bg); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.7rem;
+  }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-highlight {
+    background: #fff8f7; border-left: 3px solid var(--accent);
+    padding: 0.6rem 0.9rem; border-radius: 0 6px 6px 0;
+    font-size: 0.82rem; color: var(--ink); margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-text);
+    padding: 0.25rem 0.7rem; border-radius: 99px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; margin-bottom: 3rem; }
+  .exp-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--paper);
+    position: absolute; left: -2.35rem; top: 6px;
+  }
+  .exp-period {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; margin-bottom: 0.15rem;
+  }
+  .exp-company { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.9rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem; color: #555; line-height: 1.7;
+    padding-left: 1.1rem; position: relative; margin-bottom: 0.4rem;
+  }
+  .exp-bullets li::before {
+    content: '–'; position: absolute; left: 0; color: var(--accent);
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .cert-card {
+    background: var(--tag-bg); border-radius: 8px;
+    padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cert-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .cert-body { flex: 1; }
+  .cert-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── INTERESTS ── */
+  .interests-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .interest-pill {
+    background: var(--ink); color: #fff;
+    padding: 0.6rem 1.4rem; border-radius: 99px;
+    font-size: 0.9rem; font-weight: 400;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2.5rem;
+    font-size: 0.82rem; letter-spacing: 0.05em;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── SCROLL ANIMATION ── */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { padding: 3rem 2rem; min-height: 280px; }
+    .hero-left { padding: 6rem 6vw 3rem; }
+    .about-grid, .projects-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 6vw; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Atchaya<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="mailto:atchaya452005@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Final Year · B.Tech Information Technology · 2023–2027</p>
+    <h1 class="hero-name">Atchaya <em>Rengaraj</em></h1>
+    <div class="jp-badge">
+      アチャヤ <span>· JLPT N4 Certified · N3 Pursuing</span>
+    </div>
+    <p class="hero-tagline">
+      Frontend Developer · UI/UX Designer · IEEE Published Author. Seeking opportunities in Japan — where technology meets culture.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:atchaya452005@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-kanji">技</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-num">7<em>.9</em></span>
+        <span class="stat-label">CGPA</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num"><em>1</em></span>
+        <span class="stat-label">IEEE Published</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">N<em>4</em></span>
+        <span class="stat-label">JLPT Certified</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num"><em>4</em></span>
+        <span class="stat-label">Certifications</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label fade-up">Who I am</p>
+  <h2 class="section-title fade-up">Curious builder.<br>Detail-oriented designer.</h2>
+  <div class="about-grid">
+    <div class="about-body fade-up">
+      <p>
+        I am a final-year Information Technology undergraduate at M. Kumarasamy College of Engineering, Karur, passionate about building meaningful digital experiences through frontend development and user-centered design.
+      </p>
+      <p>
+        My work spans UI/UX prototyping in Figma and web development — with one project earning publication in the IEEE journal for its approach to real-time accident detection using voice assistant validation.
+      </p>
+      <p>
+        I am actively seeking frontend developer or UI/UX roles in Japan. My JLPT N4 certification (N3 in progress) and deep interest in Japanese culture make me well-prepared to contribute and grow in a Japanese work environment.
+      </p>
+      <div class="contact-chips">
+        <a href="tel:+917810056695" class="chip">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18C0 .67.32.18.87.06A2 2 0 013 2v3a2 2 0 001.45 1.93 16 16 0 004.67 8 16 16 0 008 4.67A2 2 0 0118 13z"/></svg>
+          +91-7810056695
+        </a>
+        <a href="mailto:atchaya452005@gmail.com" class="chip">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          atchaya452005@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/r-atchaya-832628290" target="_blank" class="chip">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/r-atchaya-832628290
+        </a>
+        <span class="chip">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Karur, Tamil Nadu
+        </span>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <div class="skills-list">
+        <div class="skill-row">
+          <label>HTML / CSS <span>90%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <label>Python <span>80%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <label>Java <span>75%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-row">
+          <label>SQL <span>72%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-row">
+          <label>Figma / UI–UX Design <span>85%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <label>Japanese (JLPT N4) <span>65%</span></label>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-up">What I've built</p>
+  <h2 class="section-title fade-up">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-icon">🚗</div>
+      <h3 class="project-title">Multi-Sensor Vehicle Accident Detection & Emergency Reporting System</h3>
+      <p class="project-desc">A smartphone-based system using multiple onboard sensors to detect vehicle accidents in real time and trigger emergency alerts automatically.</p>
+      <div class="project-highlight">📄 Published in IEEE Journal</div>
+      <ul class="exp-bullets" style="margin-bottom:1rem">
+        <li>Voice assistant validation layer to confirm accident events before alerting</li>
+        <li>Automatic emergency contact notification upon verified detection</li>
+        <li>Contributes to smart safety systems research</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">Voice Assistant API</span>
+        <span class="tag">Android</span>
+        <span class="tag">IEEE Published</span>
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-up">Where I've worked</p>
+  <h2 class="section-title fade-up">Experience</h2>
+  <div class="exp-timeline">
+    <div class="exp-item fade-up">
+      <div class="exp-dot"></div>
+      <p class="exp-period">2025 – Present</p>
+      <h3 class="exp-role">UI/UX Design Intern</h3>
+      <p class="exp-company">Cognifyz Technology</p>
+      <ul class="exp-bullets">
+        <li>Designing user-centered interfaces and interactive prototypes using Figma.</li>
+        <li>Conducting usability research and translating findings into design improvements.</li>
+        <li>Collaborating with development teams to ensure design-to-code consistency.</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-dot"></div>
+      <p class="exp-period">2023 – Present</p>
+      <h3 class="exp-role">B.Tech – Information Technology</h3>
+      <p class="exp-company">M. Kumarasamy College of Engineering, Karur</p>
+      <ul class="exp-bullets">
+        <li>CGPA: 7.9 — covering full-stack fundamentals, data structures, networks, and web technologies.</li>
+        <li>Active participant in the IEEE student chapter and hackathons.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label fade-up">Recognition & Learning</p>
+  <h2 class="section-title fade-up">Certifications & Achievements</h2>
+  <div class="certs-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-icon">🥈</div>
+      <div class="cert-body">
+        <p class="cert-title">NPTEL – Human Computer Interaction <span style="color:#8a8a99;font-weight:400;font-size:0.75rem;">· Silver</span></p>
+        <p class="cert-issuer">IIT via NPTEL</p>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-body">
+        <p class="cert-title">NPTEL – Cloud Computing</p>
+        <p class="cert-issuer">IIT via NPTEL</p>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">🇯🇵</div>
+      <div class="cert-body">
+        <p class="cert-title">JLPT N4 Certification</p>
+        <p class="cert-issuer">Japanese Language Proficiency Test · N3 Pursuing</p>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">📰</div>
+      <div class="cert-body">
+        <p class="cert-title">IEEE Paper Publication</p>
+        <p class="cert-issuer">Multi-Sensor Smartphone-Based Vehicle Accident Detection & Emergency Reporting System</p>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">⚡</div>
+      <div class="cert-body">
+        <p class="cert-title">24-Hour Hackathon Participant</p>
+        <p class="cert-issuer">KPR Institute of Engineering and Technology</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests" style="background:#fff">
+  <p class="section-label fade-up">What drives me</p>
+  <h2 class="section-title fade-up">Areas of Interest</h2>
+  <div class="interests-grid fade-up">
+    <span class="interest-pill">💻 Frontend Development</span>
+    <span class="interest-pill">🎨 UI/UX Design & Prototyping</span>
+    <span class="interest-pill">🇯🇵 Working in Japan</span>
+    <span class="interest-pill">🌸 Japanese Language & Culture</span>
+  </div>
+</section>
+
+<!-- JAPAN CTA -->
+<section id="japan" style="background:var(--japanese);color:#fff;text-align:center;padding:5rem 10vw;">
+  <p style="font-size:0.78rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.8rem;">Open to Opportunities</p>
+  <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;line-height:1.2;">Looking for frontend &amp; UI/UX roles<br><em style="color:#f0c040;">in Japan 🇯🇵</em></h2>
+  <p style="font-size:1rem;font-weight:300;color:rgba(255,255,255,0.7);max-width:520px;margin:0 auto 0.8rem;line-height:1.8;">
+    JLPT N4 certified (N3 in progress) · Passionate about Japanese work culture · Ready to relocate
+  </p>
+  <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.9rem;color:rgba(255,255,255,0.5);margin-bottom:2.5rem;">日本での仕事を探しています</p>
+  <a href="mailto:atchaya452005@gmail.com" style="background:#f0c040;color:#1a1a2e;padding:0.85rem 2.2rem;border-radius:3px;font-size:0.85rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;">Let's Connect</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & built for Atchaya Rengaraj · <a href="mailto:atchaya452005@gmail.com">atchaya452005@gmail.com</a> · Karur, Tamil Nadu</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
